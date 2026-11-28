@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { BrandLogo } from "./BrandLogo";
 import { CountUp } from "./CountUp";
+import { HeroSlides } from "./HeroSlides";
 import { Icon, WhatsAppGlyph, type IconName } from "./Icon";
 import { brands, company, compare, faqs, perks, processSteps, services, stats, telHref, waHref } from "@/lib/site";
 
@@ -122,18 +123,7 @@ export function Hero() {
           {/* right: photo card with floating badges */}
           <div className="relative mx-auto w-full max-w-xl lg:col-span-6 lg:max-w-none lg:pl-6">
             <div aria-hidden="true" className="absolute -inset-3 translate-x-3 translate-y-3 rotate-2 rounded-[2.25rem] bg-gradient-to-br from-[#f6eddd] to-[#efe2cb] sm:-inset-4" />
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-lift ring-1 ring-black/5 lg:aspect-[4/3.5]">
-              <Image
-                src="/images/hero-workspace.jpg"
-                alt="Bright office desk with a refurbished Dell laptop, monitor and keyboard beside a window"
-                fill
-                priority
-                sizes="(min-width: 1280px) 760px, (min-width: 1024px) 60vw, (min-width: 640px) 660px, 115vw"
-                quality={88}
-                className="object-cover object-[22%_70%]"
-              />
-              <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/15 to-transparent" />
-            </div>
+            <HeroSlides />
 
             <ul
               aria-label="Brands we stock"

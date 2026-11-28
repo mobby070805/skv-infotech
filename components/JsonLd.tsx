@@ -31,7 +31,7 @@ export function JsonLd() {
       name: company.name,
       parentOrganization: { "@id": orgId },
       url: SITE_URL,
-      image: `${SITE_URL}/images/hero-workspace.jpg`,
+      image: `${SITE_URL}/images/hero-desk-setup.jpg`,
       telephone: company.phoneE164,
       email: company.email,
       address: {
