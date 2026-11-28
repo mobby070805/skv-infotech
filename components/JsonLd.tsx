@@ -1,4 +1,4 @@
-import { SITE_URL, areas, categories, company, faqs } from "@/lib/site";
+import { SITE_URL, areas, categories, company, faqs, profiles } from "@/lib/site";
 
 export function JsonLd() {
   const orgId = `${SITE_URL}/#organization`;
@@ -13,6 +13,7 @@ export function JsonLd() {
       logo: `${SITE_URL}/brand/skv-infotech-logo.webp`,
       email: company.email,
       telephone: company.phoneE164,
+      sameAs: profiles.map((p) => p.href),
       contactPoint: [
         {
           "@type": "ContactPoint",

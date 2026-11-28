@@ -1,7 +1,7 @@
 import { Logo } from "./Brand";
 import { EnquiryForm } from "./EnquiryForm";
 import { Icon, WhatsAppGlyph } from "./Icon";
-import { categories, company, mailHref, mapsHref, navLinks, telHref, waHref } from "@/lib/site";
+import { categories, company, mailHref, mapsHref, navLinks, profiles, telHref, waHref } from "@/lib/site";
 
 /* ── Contact ────────────────────────────────────────────────────────────── */
 export function Contact() {
@@ -113,6 +113,13 @@ export function Footer() {
             <li className="flex gap-2">
               <Icon name="pin" className="mt-1 size-4 shrink-0 text-accent" />
               <span>{company.address.full}</span>
+            </li>
+            <li className="flex flex-wrap gap-x-4 pt-1">
+              {profiles.map((p) => (
+                <a key={p.label} href={p.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center font-semibold text-forest underline underline-offset-4 hover:text-leaf">
+                  {p.desc}
+                </a>
+              ))}
             </li>
           </ul>
         </div>
