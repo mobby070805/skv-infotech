@@ -105,28 +105,6 @@ export const categories: Category[] = [
     image: "/images/cat-monitors-hd.jpg",
     alt: "Computer monitor on a wooden office desk next to a window",
   },
-  {
-    id: "servers",
-    name: "Refurbished Servers",
-    short: "Servers",
-    enquiry: "Refurbished Server",
-    desc: "Reliable refurbished servers optimised for business performance: a cost-effective way to add capacity to your infrastructure.",
-    points: ["Business-grade hardware", "Performance-verified", "Cost-effective capacity"],
-    brands: [],
-    image: "/images/cat-servers-hd.jpg",
-    alt: "Rack of servers with neatly bundled network cables",
-  },
-  {
-    id: "accessories",
-    name: "Accessories",
-    short: "Accessories",
-    enquiry: "Accessories",
-    desc: "High-quality accessories to complete your setup: keyboards, mice, headsets and more to go with your system.",
-    points: ["Complete your setup", "Quality-checked", "Bundle with any system"],
-    brands: [],
-    image: "/images/cat-accessories-hd.jpg",
-    alt: "Black wireless headphones between a white keyboard and mouse on a white desk",
-  },
 ];
 
 /** Enquiry form options: category → brands (as listed on the site). */
@@ -155,7 +133,7 @@ export const services = [
   {
     icon: "laptop",
     title: "Computer sales",
-    desc: "Refurbished laptops, desktops, servers, printers and monitors. Want a particular brand? We'll help you get it.",
+    desc: "Refurbished laptops, desktops, printers and monitors. Want a particular brand? We'll help you get it.",
   },
   {
     icon: "exchange",
@@ -207,7 +185,7 @@ export const popularAreas = ["Arumbakkam", "T. Nagar", "Guindy", "OMR", "Sholing
 export const faqs = [
   {
     q: "What products does SKV Infotech sell?",
-    a: "We sell refurbished laptops, desktops, printers, monitors and servers, plus accessories to complete your setup. We also offer computer rentals, buy used computers and handle computer waste recycling.",
+    a: "We sell four product ranges: refurbished laptops, desktops, printers and monitors. We also offer computer rentals, buy used computers and handle computer waste recycling.",
   },
   {
     q: "Which brands do you have?",
@@ -223,7 +201,7 @@ export const faqs = [
   },
   {
     q: "Do you deliver, and is there a charge?",
-    a: "Delivery is fast and free across our service areas. We're based in Arumbakkam, Chennai, with a location in Tiruvannamalai. Use the area checker on this page or call us to confirm your locality.",
+    a: "Delivery is fast and free across our service areas. We're based in Arumbakkam, Chennai, with a location in Tiruvannamalai. Call us to confirm delivery to your locality.",
   },
   {
     q: "Do you buy old computers or recycle e-waste?",

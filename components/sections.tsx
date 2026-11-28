@@ -380,7 +380,7 @@ export function Compare() {
 /* ── Services ───────────────────────────────────────────────────────────── */
 export function Services() {
   const tags = [
-    ["Laptops", "Desktops", "Servers", "Printers"],
+    ["Laptops", "Desktops", "Printers", "Monitors"],
     ["Old PCs", "Laptops", "IT equipment"],
     ["Offices", "Projects", "Short-term"],
     ["E-scrap", "TNPCB policies"],
@@ -439,7 +439,7 @@ export function About() {
           <div className="reveal mt-6 grid gap-4 text-base leading-relaxed sm:text-[1.05rem]">
             <p>
               With the growing demand for affordable, dependable IT, SKV Infotech provides high-quality refurbished
-              laptops, desktops, servers and IT equipment at reasonable cost. Every system is professionally tested and
+              laptops, desktops, printers and monitors at reasonable cost. Every system is professionally tested and
               performance-verified, so individuals and businesses get reliable technology while choosing a more
               sustainable way to compute.
             </p>
