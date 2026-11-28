@@ -31,12 +31,7 @@ export const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encod
 
 /** Business listings for SKV Infotech. */
 export const profiles = [
-  { label: "Google", desc: "View on Google", href: "https://share.google/vQPn2V4hmVIAGmBSA" },
-  {
-    label: "Justdial",
-    desc: "View on Justdial",
-    href: "https://www.justdial.com/Chennai/Skv-Infotech-Near-Icici-Bank-Vadapalani/044PXX44-XX44-220521111210-Z8K8_BZDET",
-  },
+  { label: "Google", desc: "View on Google Maps", href: "https://share.google/vQPn2V4hmVIAGmBSA" },
 ];
 
 export const navLinks = [

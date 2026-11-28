@@ -53,10 +53,10 @@ export function Areas() {
                 <Icon name="pin" className="size-5" /> Get directions
                 <span className="sr-only">(opens Google Maps)</span>
               </a>
-              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              <div className="mt-3 grid gap-3">
                 {profiles.map((p) => (
                   <a key={p.label} href={p.href} target="_blank" rel="noopener noreferrer" className="btn-outline px-3 text-[0.92rem]">
-                    {p.label === "Google" ? <GoogleG /> : <JustdialMark />}
+                    <GoogleG />
                     {p.desc}
                   </a>
                 ))}
@@ -89,13 +89,5 @@ function GoogleG() {
       <path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z" />
       <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.2-8.5 2.2-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z" />
     </svg>
-  );
-}
-
-function JustdialMark() {
-  return (
-    <span aria-hidden="true" className="grid size-5 shrink-0 place-items-center rounded-md bg-[#0076d7] text-[0.62rem] font-extrabold text-white">
-      Jd
-    </span>
   );
 }
