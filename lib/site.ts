@@ -1,22 +1,26 @@
 /* All facts below come from skvinfotech.com. Keep copy factual: no invented stats, warranties or prices. */
 
+/** Year SKV Infotech started trading. Years in business are counted from this at build time. */
+export const FOUNDED = 2013;
+export const yearsInTrade = new Date().getFullYear() - FOUNDED;
+
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.skvinfotech.com").replace(/\/$/, "");
 
 export const company = {
   name: "SKV Infotech",
   tagline: "Expert in Trade",
-  phoneDisplay: "+91 95147 51475",
-  phoneE164: "+919514751475",
-  whatsapp: "919514751475",
+  phoneDisplay: "+91 95145 22223",
+  phoneE164: "+919514522223",
+  whatsapp: "919514522223",
   email: "info@skvinfotech.com",
   emails: ["info@skvinfotech.com", "info@skvewaste.com", "venkatesh@skvewaste.com"],
   address: {
-    street: "No. 1, Q Block, 1st Floor, Maraimalai Adigalar Street, MMDA Colony",
-    locality: "Arumbakkam",
+    street: "13/1, Thirunagar, Alagiri Nagar",
+    locality: "Vadapalani",
     city: "Chennai",
     region: "Tamil Nadu",
-    postalCode: "600106",
-    full: "No. 1, Q Block, 1st Floor, Maraimalai Adigalar Street, MMDA Colony, Arumbakkam, Chennai – 600106",
+    postalCode: "600026",
+    full: "13/1, Thirunagar, Alagiri Nagar, Vadapalani, Chennai – 600026",
   },
   locations: ["Chennai", "Tiruvannamalai"],
 };
@@ -31,20 +35,28 @@ export const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encod
 
 /** Business listings for SKV Infotech. */
 export const profiles = [
-  { label: "Google", desc: "View on Google Maps", href: "https://share.google/vQPn2V4hmVIAGmBSA" },
+  { label: "Google", desc: "View on Google Maps", href: "https://share.google/Hjh4bkRV1EyRdiArV" },
 ];
 
 export const navLinks = [
-  { href: "#shop", label: "Shop" },
-  { href: "#process", label: "Quality" },
-  { href: "#services", label: "Services" },
-  { href: "#about", label: "About" },
-  { href: "#areas", label: "Areas" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#shop", label: "Shop" },
+  { href: "/#process", label: "Quality" },
+  { href: "/#services", label: "Services" },
+  { href: "/about", label: "About" },
+  { href: "/#areas", label: "Areas" },
+  { href: "/contact", label: "Contact" },
 ];
 
+export const legalLinks = [
+  { href: "/terms", label: "Terms & Conditions" },
+  { href: "/privacy", label: "Privacy Policy" },
+];
+
+/** Shown on the Terms and Privacy pages. Update whenever either page changes. */
+export const LEGAL_UPDATED = "9 December 2026";
+
 export const stats = [
-  { top: "Experience", value: 15, suffix: " Yrs", label: "In IT trade" },
+  { top: "Experience", value: yearsInTrade, suffix: "+ Yrs", label: `In IT trade since ${FOUNDED}` },
   { top: "Customers", value: 10, suffix: "K+", label: "Satisfied customers" },
   { top: "Projects", value: 1254, suffix: "", label: "Projects delivered" },
   { top: "Satisfaction", value: 99, suffix: "%", label: "Happy customers" },
@@ -123,15 +135,15 @@ export const enquiryOptions: { label: string; brands: string[] }[] = [
 export const perks = [
   { icon: "smile", title: "Customer-friendly process", desc: "Shop worry-free with a simple, customer-friendly process." },
   { icon: "tag", title: "Unbeatable deals", desc: "Quality refurbished electronics at the best market prices." },
-  { icon: "card", title: "Interest-free payments", desc: "Upgrade affordably with easy, zero-interest instalment plans." },
-  { icon: "truck", title: "Fast & free delivery", desc: "Quick, reliable delivery at no additional cost." },
+  { icon: "laptop", title: "Your choice of brand", desc: "Want a particular brand? Tell us and we'll help you get it." },
+  { icon: "recycle", title: "Eco-friendly choice", desc: "Refurbished tech extends device life and keeps e-waste out of landfill." },
 ] as const;
 
 export const processSteps = [
   { title: "Inspect", desc: "Every device is carefully inspected: body, ports, display, battery and internals." },
   { title: "Restore & upgrade", desc: "Worn parts are replaced, and systems are upgraded where it improves performance." },
   { title: "Test & verify", desc: "Rigorous testing and quality checks confirm dependable everyday performance." },
-  { title: "Deliver", desc: "Your system arrives fast, with free delivery, ready to switch on and use." },
+  { title: "Ready to use", desc: "Your system is handed over set up and ready to switch on and use." },
 ];
 
 export const services = [
@@ -160,14 +172,12 @@ export const services = [
 export const compare = [
   { label: "Cost", newItem: "Full retail price", skv: "A fraction of the cost of new" },
   { label: "Quality", newItem: "Factory sealed", skv: "Inspected, upgraded & tested" },
-  { label: "Payments", newItem: "Usually upfront", skv: "Zero-interest instalments" },
-  { label: "Delivery", newItem: "Varies by seller", skv: "Fast & free" },
   { label: "Environment", newItem: "New resources used", skv: "Extends device life, less e-waste" },
 ];
 
-/** Service areas as listed on skvinfotech.com (plus our Arumbakkam base). */
+/** Service areas as listed on skvinfotech.com (plus our Vadapalani base). */
 export const areas = [
-  "Arumbakkam", "Tiruvannamalai", "Mumbai", "Abhiramapuram", "Agaram", "Alandur", "Alwarpet", "Ameenpuram", "Anna Salai",
+  "Vadapalani", "Arumbakkam", "Tiruvannamalai", "Mumbai", "Abhiramapuram", "Agaram", "Alandur", "Alwarpet", "Ameenpuram", "Anna Salai",
   "Arunachala Nagar", "Ayanambakkam", "Ayappakkam", "Aynavaram", "Basin Bridge", "Brick Kiln Road", "Cathedral Road",
   "Chennai Airport", "Chepauk", "Chintadripet", "Chromepet", "CIT Colony", "CIT Nagar", "ECR", "Erukkanchery", "Ernavur",
   "Foreshore Estate", "Gerugambakkam", "Guindy", "Harbour", "ICF", "Ice House", "Indira Nagar", "Injambakkam",
@@ -185,7 +195,7 @@ export const areas = [
   "Vallalar Nagar", "Vanagaram", "Velappanchavadi", "Vengaivasal", "Vyasarpadi", "Washermenpet", "West CIT Nagar",
 ];
 
-export const popularAreas = ["Arumbakkam", "T. Nagar", "Guindy", "OMR", "Sholinganallur", "Mogappair", "Chromepet", "Tidel Park"];
+export const popularAreas = ["Vadapalani", "T. Nagar", "Guindy", "OMR", "Sholinganallur", "Mogappair", "Chromepet", "Tidel Park"];
 
 export const faqs = [
   {
@@ -201,12 +211,12 @@ export const faqs = [
     a: "Every device is carefully inspected, upgraded where needed and rigorously tested. Desktops and printers also go through part replacement and quality checks, so you get dependable performance at a fraction of the cost of new.",
   },
   {
-    q: "Can I pay in instalments?",
-    a: "Yes. We offer easy, zero-interest instalment plans so you can upgrade affordably. Ask our team about the options for the system you choose.",
+    q: "How long has SKV Infotech been in business?",
+    a: `We started in ${FOUNDED} and have been in IT trade ever since, selling, buying, renting and recycling computers for customers across Chennai.`,
   },
   {
-    q: "Do you deliver, and is there a charge?",
-    a: "Delivery is fast and free across our service areas. We're based in Arumbakkam, Chennai, with a location in Tiruvannamalai. Call us to confirm delivery to your locality.",
+    q: "Where are you located?",
+    a: "Our store is at 13/1, Thirunagar, Alagiri Nagar, Vadapalani, Chennai – 600026, and we also have a location in Tiruvannamalai. Call us before you visit, or to ask about delivery to your locality.",
   },
   {
     q: "Do you buy old computers or recycle e-waste?",

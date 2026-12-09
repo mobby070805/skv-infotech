@@ -1,7 +1,7 @@
 import { Logo } from "./Brand";
 import { EnquiryForm } from "./EnquiryForm";
 import { Icon, WhatsAppGlyph } from "./Icon";
-import { categories, company, mailHref, mapsHref, navLinks, profiles, telHref, waHref } from "@/lib/site";
+import { categories, company, legalLinks, mailHref, mapsHref, navLinks, profiles, telHref, waHref } from "@/lib/site";
 
 /* ── Contact ────────────────────────────────────────────────────────────── */
 export function Contact() {
@@ -9,18 +9,20 @@ export function Contact() {
     { label: "Call us", value: company.phoneDisplay, href: telHref, icon: <Icon name="phone" className="size-5" /> },
     { label: "WhatsApp", value: company.phoneDisplay, href: waHref(), icon: <WhatsAppGlyph className="size-5" />, external: true },
     { label: "Email", value: company.email, href: mailHref, icon: <Icon name="mail" className="size-5" /> },
-    { label: "Visit", value: "Arumbakkam, Chennai – 600106", href: mapsHref, icon: <Icon name="pin" className="size-5" />, external: true },
+    { label: "Visit", value: "Vadapalani, Chennai – 600026", href: mapsHref, icon: <Icon name="pin" className="size-5" />, external: true },
   ];
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="section bg-soft relative">
       <div className="container-x relative grid gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="reveal min-w-0 lg:col-span-5">
-          <p className="eyebrow">Contact us</p>
-          <h2 id="contact-title" className="h2 mt-5 max-w-[15ch]">
-            Tell us what you&apos;re <em>looking for</em>
-          </h2>
-          <p className="lead mt-4 max-w-md">
+          <div className="text-center lg:text-left">
+            <p className="eyebrow">Contact us</p>
+            <h2 id="contact-title" className="h2 mx-auto mt-5 max-w-[15ch] lg:mx-0">
+              Tell us what you&apos;re <em>looking for</em>
+            </h2>
+          </div>
+          <p className="lead mx-auto mt-4 max-w-md text-center lg:mx-0 lg:text-left">
             Share the device, brand or setup you need. Our team will reply with the best options for your budget.
           </p>
 
@@ -72,7 +74,7 @@ export function Footer() {
           <ul className="mt-4 grid gap-1 text-[0.95rem]">
             {categories.map((c) => (
               <li key={c.id}>
-                <a href="#shop" className="inline-flex min-h-9 items-center hover:text-leaf">
+                <a href="/#shop" className="inline-flex min-h-9 items-center hover:text-leaf">
                   {c.name}
                 </a>
               </li>
@@ -125,9 +127,22 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-rule bg-cream">
-        <p className="container-x py-5 pb-24 text-center text-[0.85rem] text-muted sm:text-left md:pb-5">
-          © {new Date().getFullYear()} {company.name}. All rights reserved.
-        </p>
+        <div className="container-x flex flex-col items-center gap-2 py-5 pb-24 text-center text-[0.85rem] text-muted sm:flex-row sm:justify-between sm:text-left md:pb-5">
+          <p>
+            © {new Date().getFullYear()} {company.name}. All rights reserved.
+          </p>
+          <nav aria-label="Legal">
+            <ul className="flex flex-wrap justify-center gap-x-5 gap-y-1">
+              {legalLinks.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} className="inline-flex min-h-9 items-center font-semibold text-forest/80 hover:text-leaf">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
       </div>
     </footer>
   );

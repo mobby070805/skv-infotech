@@ -9,6 +9,7 @@ export function JsonLd() {
       "@id": orgId,
       name: company.name,
       slogan: company.tagline,
+      foundingDate: "2013",
       url: SITE_URL,
       logo: `${SITE_URL}/brand/skv-infotech-logo.webp`,
       email: company.email,

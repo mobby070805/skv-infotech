@@ -4,7 +4,7 @@ import { BrandLogo } from "./BrandLogo";
 import { CountUp } from "./CountUp";
 import { HeroSlides } from "./HeroSlides";
 import { Icon, WhatsAppGlyph, type IconName } from "./Icon";
-import { brands, company, compare, faqs, perks, processSteps, services, stats, telHref, waHref } from "@/lib/site";
+import { FOUNDED, brands, company, compare, faqs, perks, processSteps, services, stats, telHref, waHref } from "@/lib/site";
 
 /* ── Shared pieces ──────────────────────────────────────────────────────── */
 export function SectionHead({
@@ -20,13 +20,15 @@ export function SectionHead({
   intro?: string;
   center?: boolean;
 }) {
+  // Always centred on phones and tablets; `center` keeps it centred on desktop too.
+  // Without it, the heading lines up left on desktop beside a second column.
   return (
-    <div className={`reveal max-w-2xl ${center ? "mx-auto text-center" : ""}`}>
+    <div className={`reveal mx-auto max-w-2xl text-center ${center ? "" : "lg:mx-0 lg:text-left"}`}>
       <p className="eyebrow">{eyebrow}</p>
       <h2 id={id} className="h2 mt-5">
         {title}
       </h2>
-      {intro && <p className={`lead mt-4 max-w-xl ${center ? "mx-auto" : ""}`}>{intro}</p>}
+      {intro && <p className={`lead mx-auto mt-4 max-w-xl ${center ? "" : "lg:mx-0"}`}>{intro}</p>}
     </div>
   );
 }
@@ -55,8 +57,8 @@ export const Tick = () => (
 /* ── Hero ───────────────────────────────────────────────────────────────── */
 const heroFeatures: { icon: IconName; title: string; sub: string }[] = [
   { icon: "badge", title: "Assured Quality", sub: "Inspected & tested" },
-  { icon: "truck", title: "Free Delivery", sub: "Across Chennai" },
-  { icon: "calendar", title: "Easy EMI", sub: "0% interest options" },
+  { icon: "tag", title: "Best Prices", sub: "Fraction of the cost of new" },
+  { icon: "recycle", title: "E-Waste Recycling", sub: "TNPCB compliant" },
   { icon: "exchange", title: "Buy-Back & Rentals", sub: "Sell old or rent systems" },
 ];
 
@@ -74,7 +76,7 @@ export function Hero() {
           <div className="relative z-10 lg:col-span-6">
             <p className="inline-flex items-center gap-2 rounded-full border border-leaf/15 bg-leaf-tile/90 px-4 py-2 text-[0.72rem] font-bold tracking-[0.06em] text-accent-ink uppercase shadow-sm sm:text-[0.78rem]">
               <Icon name="badge" className="size-4 text-accent" />
-              Expert in IT Trade <span aria-hidden="true">·</span> 15 years in IT
+              Expert in IT Trade <span aria-hidden="true">·</span> Since {FOUNDED}
             </p>
             <h1
               id="hero-title"
@@ -96,11 +98,11 @@ export function Hero() {
             </h1>
             <p className="lead mt-6 max-w-xl text-forest/80">
               Get professionally tested, performance-verified systems from HP, Dell, Apple and more, at the best value,
-              with zero-interest instalments and free delivery across Chennai.
+              from our store in Vadapalani, Chennai.
             </p>
 
             <ul className="mt-7 grid max-w-xl gap-x-8 gap-y-3 text-[0.98rem] font-semibold text-forest sm:grid-cols-2">
-              {["Inspected, Upgraded & Tested", "Zero-Interest Instalments", "Fast & Free Delivery in Chennai", "Buy-Back & Rental Options"].map(
+              {["Inspected, Upgraded & Tested", "Your Choice of Brand", "Best Market Prices", "Buy-Back & Rental Options"].map(
                 (t) => (
                   <li key={t} className="flex items-center gap-3">
                     <Tick />
@@ -110,12 +112,20 @@ export function Hero() {
               )}
             </ul>
 
-            <div className="mt-9 flex flex-wrap gap-3 sm:gap-4">
-              <a href={telHref} className="btn-leaf min-h-14 text-[1.05rem]">
-                <Icon name="phone" className="size-5" /> Call {company.phoneDisplay}
+            <div className="mt-9 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-4">
+              <a
+                href={telHref}
+                aria-label={`Call ${company.phoneDisplay}`}
+                className="btn-leaf min-h-14 gap-2 px-3 text-[1rem] sm:gap-2.5 sm:px-7 sm:text-[1.05rem]"
+              >
+                <Icon name="phone" className="size-5" />
+                <span className="sm:hidden">Call Now</span>
+                <span className="hidden sm:inline">Call {company.phoneDisplay}</span>
               </a>
-              <a href="#shop" className="btn-outline group min-h-14 text-[1.05rem]">
-                Explore Products <Icon name="arrow" className="size-5 transition group-hover:translate-x-0.5" />
+              <a href="#shop" className="btn-outline group min-h-14 gap-2 px-3 text-[1rem] sm:gap-2.5 sm:px-7 sm:text-[1.05rem]">
+                <span className="sm:hidden">Products</span>
+                <span className="hidden sm:inline">Explore Products</span>
+                <Icon name="arrow" className="size-5 transition group-hover:translate-x-0.5" />
               </a>
             </div>
           </div>
@@ -125,23 +135,11 @@ export function Hero() {
             <div aria-hidden="true" className="absolute -inset-3 translate-x-3 translate-y-3 rotate-2 rounded-[2.25rem] bg-gradient-to-br from-[#f6eddd] to-[#efe2cb] sm:-inset-4" />
             <HeroSlides />
 
-            <ul
-              aria-label="Brands we stock"
-              className="absolute -top-4 left-1/2 flex -translate-x-1/2 items-center rounded-xl bg-band/95 px-3 py-2 whitespace-nowrap text-white shadow-lift sm:-top-5 sm:px-5 sm:py-2.5 lg:left-12 lg:translate-x-0"
-            >
-              {["HP", "Dell", "Apple", "Lenovo", "Acer"].map((b, i) => (
-                <li key={b} className={`flex items-center ${i > 2 ? "max-sm:hidden" : ""}`}>
-                  {i > 0 && <span aria-hidden="true" className="mx-3 h-5 w-px bg-white/30 sm:mx-4" />}
-                  <BrandLogo name={b} mono scale={0.62} />
-                </li>
-              ))}
-            </ul>
-
             <div className="absolute top-14 -right-3 hidden rotate-[-5deg] items-center gap-3 rounded-2xl bg-gradient-to-br from-[#fcebcc] to-signal px-4 py-3 text-forest shadow-lift sm:flex lg:-right-6">
-              <Icon name="card" className="size-7" />
+              <Icon name="badge" className="size-7" />
               <span className="leading-tight">
-                <span className="block text-xl font-extrabold tracking-[-0.02em]">0% Interest</span>
-                <span className="block text-sm font-semibold">Easy Instalments</span>
+                <span className="block text-xl font-extrabold tracking-[-0.02em]">Since {FOUNDED}</span>
+                <span className="block text-sm font-semibold">Expert in IT trade</span>
               </span>
             </div>
 
@@ -185,13 +183,15 @@ export function Stats() {
         <h2 id="stats-title" className="sr-only">
           Our track record
         </h2>
-        <dl className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+        <dl className="reveal card grid grid-cols-4 divide-x divide-rule py-4 sm:py-6">
           {stats.map((s, i) => (
-            <div key={s.label} className="reveal card flex items-center gap-4 p-5 sm:p-6" style={{ ["--d" as string]: `${i * 70}ms` }}>
-              <IconBadge icon={(["badge", "smile", "layers", "sparkle"] as IconName[])[i]} className="max-sm:hidden" />
-              <div className="flex flex-col-reverse">
-                <dt className="mt-2 text-[0.88rem] font-semibold text-forest/75">{s.label}</dt>
-                <dd className="text-[1.9rem] leading-none font-extrabold tracking-[-0.03em] text-forest sm:text-[2.3rem]">
+            <div key={s.label} className="flex items-center justify-center gap-4 px-1.5 sm:px-4">
+              <IconBadge icon={(["badge", "smile", "layers", "sparkle"] as IconName[])[i]} className="max-lg:hidden" />
+              <div className="flex flex-col-reverse text-center lg:text-left">
+                <dt className="mt-1.5 text-[0.7rem] leading-tight font-semibold text-forest/75 sm:mt-2 sm:text-[0.88rem]">
+                  {s.label}
+                </dt>
+                <dd className="text-[1.25rem] leading-none font-extrabold tracking-[-0.03em] text-forest sm:text-[2rem] lg:text-[2.3rem]">
                   <CountUp to={s.value} suffix={s.suffix} />
                 </dd>
               </div>
@@ -400,7 +400,7 @@ export function Services() {
                 ))}
               </ul>
               <a
-                href="#contact"
+                href="/#contact"
                 data-enquiry={enquiry[i]}
                 className="group mt-auto inline-flex min-h-11 items-center gap-1.5 pt-4 text-[0.95rem] font-bold text-leaf hover:text-leaf-dark"
               >
@@ -434,7 +434,7 @@ export function About() {
               sustainable way to compute.
             </p>
             <p>
-              For 15 years we&apos;ve served clients across computer sales, buying, rentals and computer waste
+              Since {FOUNDED} we&apos;ve served clients across computer sales, buying, rentals and computer waste
               recycling. We&apos;re a family-driven, eco-friendly team, and we build long relationships by getting the
               details right and delivering on time.
             </p>
@@ -442,13 +442,25 @@ export function About() {
           <p className="reveal card mt-8 border-l-4 border-l-accent p-5 text-lg leading-snug font-bold text-forest sm:text-xl">
             Simple, reliable, affordable. Have a brand in mind? We&apos;ll help you get it.
           </p>
-          <ul className="reveal mt-7 flex flex-wrap gap-2">
-            {[...company.locations, "TNPCB-compliant recycling"].map((l) => (
+          <ul className="reveal card mt-7 grid grid-cols-3 divide-x divide-rule py-4 sm:py-5">
+            {(
+              [
+                { icon: "pin", title: company.locations[0], sub: "Based in Vadapalani" },
+                { icon: "pin", title: company.locations[1], sub: "Second location" },
+                { icon: "recycle", title: "TNPCB compliant", sub: "E-waste recycling" },
+              ] as { icon: IconName; title: string; sub: string }[]
+            ).map((item) => (
               <li
-                key={l}
-                className="inline-flex items-center gap-2 rounded-full border border-rule bg-white px-4 py-2 text-[0.9rem] font-semibold text-forest shadow-sm"
+                key={item.title}
+                className="flex min-w-0 flex-col items-center gap-2 px-2 text-center sm:gap-2.5 sm:px-4"
               >
-                <Icon name={l.startsWith("TNPCB") ? "recycle" : "pin"} className="size-4 text-accent" /> {l}
+                <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-xl bg-leaf-tile text-accent">
+                  <Icon name={item.icon} className="size-5 [stroke-width:1.8]" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[0.82rem] leading-tight font-bold text-forest sm:text-[0.95rem]">{item.title}</span>
+                  <span className="mt-0.5 block text-[0.72rem] leading-tight text-muted sm:text-[0.8rem]">{item.sub}</span>
+                </span>
               </li>
             ))}
           </ul>
@@ -504,7 +516,7 @@ export function CtaBand() {
             className="-z-20 object-cover object-[70%_50%] opacity-40 mix-blend-luminosity"
           />
           <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0c3125] via-[#0c3125]/90 to-transparent" />
-          <div className="max-w-xl">
+          <div className="mx-auto max-w-xl text-center lg:mx-0 lg:text-left">
             <p className="inline-flex rounded-full bg-white/15 px-3.5 py-1.5 text-[0.75rem] font-bold tracking-[0.07em] text-white uppercase">
               Get the right system
             </p>
@@ -512,12 +524,23 @@ export function CtaBand() {
               Ready to upgrade for <span className="text-lime">less</span>?
             </h2>
             <p className="lead mt-4 text-white/85">Tell us what you need. We&apos;ll suggest the right system for your work and budget.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href={telHref} className="btn bg-white text-leaf-dark shadow-lift hover:bg-leaf-tile">
-                <Icon name="phone" className="size-5" /> Call {company.phoneDisplay}
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:justify-center lg:justify-start">
+              <a
+                href={telHref}
+                aria-label={`Call ${company.phoneDisplay}`}
+                className="btn min-h-13 bg-white px-3 text-leaf-dark shadow-lift hover:bg-leaf-tile sm:px-7"
+              >
+                <Icon name="phone" className="size-5" />
+                <span className="sm:hidden">Call now</span>
+                <span className="hidden sm:inline">Call {company.phoneDisplay}</span>
               </a>
-              <a href={waHref()} target="_blank" rel="noopener noreferrer" className="btn-outline-light">
-                <WhatsAppGlyph className="size-5" /> WhatsApp us
+              <a
+                href={waHref()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn min-h-13 bg-whatsapp px-3 text-forest shadow-lift hover:brightness-95 sm:px-7"
+              >
+                <WhatsAppGlyph className="size-5" /> WhatsApp
               </a>
             </div>
           </div>
@@ -540,9 +563,6 @@ export function Faq() {
               title={<>Buying refurbished, <em>answered</em></>}
               intro="Can't find what you need? Call or WhatsApp our team and we'll help."
             />
-            <a href={telHref} className="reveal btn-outline mt-7">
-              <Icon name="phone" className="size-5 text-accent" /> {company.phoneDisplay}
-            </a>
           </div>
         </div>
         <div className="reveal grid gap-3 lg:col-span-7">

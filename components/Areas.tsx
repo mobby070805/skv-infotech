@@ -6,7 +6,7 @@ const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent(
   `${company.address.street}, ${company.address.locality}, ${company.address.city} ${company.address.postalCode}`,
 )}&z=16&output=embed`;
 
-/** Office details beside an embedded Google Map of the Arumbakkam address. */
+/** Office details beside an embedded Google Map of the Vadapalani address. */
 export function Areas() {
   const rows = [
     { label: "Address", value: company.address.full, href: mapsHref, external: true },
@@ -20,8 +20,9 @@ export function Areas() {
         <SectionHead
           id="areas-title"
           eyebrow="Chennai coverage"
+          center
           title={<>One Chennai base, <em>{areas.length} localities</em> served</>}
-          intro="We're based in Arumbakkam with a location in Tiruvannamalai, and we deliver across the city. Visit us or get directions below."
+          intro="We're based in Vadapalani with a location in Tiruvannamalai, serving customers across the city. Visit us or get directions below."
         />
 
         <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-10">

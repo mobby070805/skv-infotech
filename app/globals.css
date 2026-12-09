@@ -228,3 +228,36 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Long-form text on the Terms and Privacy pages. */
+@layer components {
+  .legal {
+    @apply text-[0.98rem] leading-[1.75] sm:text-[1.02rem];
+  }
+  .legal > section {
+    @apply scroll-mt-28 border-b border-rule pb-8 not-first:pt-8;
+  }
+  .legal > section h2 {
+    @apply text-[1.35rem] font-extrabold sm:text-[1.55rem];
+  }
+  .legal > section h3 {
+    @apply mt-6 text-[1.05rem] font-bold;
+  }
+  .legal > section p,
+  .legal > section ul {
+    @apply mt-4;
+  }
+  .legal > section ul {
+    @apply grid gap-2 pl-5;
+    list-style: disc;
+  }
+  .legal > section li::marker {
+    color: var(--color-accent);
+  }
+  .legal > section strong {
+    @apply font-bold text-forest;
+  }
+  .legal > section a {
+    @apply font-semibold text-leaf underline underline-offset-3 hover:text-accent-ink;
+  }
+}

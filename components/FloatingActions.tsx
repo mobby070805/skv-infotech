@@ -10,7 +10,11 @@ export function FloatingActions() {
 
   useEffect(() => {
     const hero = document.getElementById("home");
-    if (!hero) return;
+    // Inner pages have no hero, so the buttons show straight away.
+    if (!hero) {
+      setShow(true);
+      return;
+    }
     const io = new IntersectionObserver(([e]) => setShow(!e.isIntersecting), { threshold: 0 });
     io.observe(hero);
     return () => io.disconnect();

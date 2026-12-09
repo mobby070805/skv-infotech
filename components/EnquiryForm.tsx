@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Icon, WhatsAppGlyph } from "./Icon";
-import { company, enquiryOptions, waHref } from "@/lib/site";
+import { Icon } from "./Icon";
+import { company, enquiryOptions, telHref } from "@/lib/site";
 
-type Channel = "email" | "whatsapp";
+type Status = "idle" | "sending" | "sent";
 
 const field =
   "mt-1.5 block w-full min-h-12 rounded-xl border border-rule-strong bg-white px-4 text-base text-forest placeholder:text-muted/70 shadow-sm outline-none transition focus:border-leaf focus:ring-3 focus:ring-leaf/20";
@@ -50,6 +50,7 @@ export function EnquiryForm() {
   const [category, setCategory] = useState("");
   const [brand, setBrand] = useState("");
   const [error, setError] = useState("");
+  const [status, setStatus] = useState<Status>("idle");
 
   const brands = enquiryOptions.find((o) => o.label === category)?.brands ?? [];
 
@@ -66,48 +67,93 @@ export function EnquiryForm() {
     return () => document.removeEventListener("click", onClick);
   }, []);
 
-  const send = (channel: Channel) => (e?: FormEvent) => {
-    e?.preventDefault();
-    const form = formRef.current;
-    if (!form) return;
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (status === "sending") return;
+    const form = e.currentTarget;
     if (!form.reportValidity()) {
       setError("Please fill in the highlighted fields.");
       return;
     }
     setError("");
+    setStatus("sending");
     const d = new FormData(form);
     const v = (k: string) => String(d.get(k) ?? "").trim();
-    const body = [
-      `Name: ${v("name")}`,
-      `Mobile: ${v("phone")}`,
-      `Email: ${v("email") || "-"}`,
-      `Looking for: ${v("category")}`,
-      `Brand: ${v("brand") || "Any / not sure"}`,
-      "",
-      "Details:",
-      v("details") || "-",
-    ].join("\n");
-
-    if (channel === "whatsapp") {
-      window.open(waHref(`Hi SKV Infotech, I'd like to enquire.\n\n${body}`), "_blank", "noopener,noreferrer");
-    } else {
-      const subject = `Enquiry: ${v("category")}${v("brand") ? ` (${v("brand")})` : ""} – ${v("name")}`;
-      window.location.href = `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    try {
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: v("name"),
+          phone: v("phone"),
+          email: v("email"),
+          category: v("category"),
+          brand: v("brand"),
+          details: v("details"),
+          company: v("company"),
+          page: window.location.href,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || "");
+      form.reset();
+      setCategory("");
+      setBrand("");
+      setStatus("sent");
+    } catch (err) {
+      setStatus("idle");
+      setError(
+        (err instanceof Error && err.message) ||
+          `We couldn't send your enquiry. Please call or WhatsApp us on ${company.phoneDisplay}.`,
+      );
     }
   };
+
+  if (status === "sent") {
+    return (
+      <div
+        className="rounded-3xl border border-rule bg-white p-5 text-muted shadow-lift sm:p-9"
+        role="status"
+        aria-live="polite"
+      >
+        <span className="grid size-14 place-items-center rounded-full bg-leaf/10 text-leaf">
+          <Icon name="check" className="size-7" />
+        </span>
+        <h3 className="mt-5 text-2xl font-extrabold sm:text-[1.7rem]">Thank you, we&apos;ve got your enquiry</h3>
+        <p className="mt-2 text-[0.95rem]">
+          Our team will call you back shortly with the best options for your budget. Need it sooner? Call us on{" "}
+          <a href={telHref} className="font-bold text-leaf underline underline-offset-2">
+            {company.phoneDisplay}
+          </a>
+          .
+        </p>
+        <button type="button" onClick={() => setStatus("idle")} className="btn-outline mt-6 px-5">
+          Send another enquiry
+        </button>
+      </div>
+    );
+  }
 
   return (
     <form
       ref={formRef}
-      onSubmit={send("email")}
-      className="rounded-3xl border border-rule bg-white p-5 text-muted shadow-lift sm:p-9"
+      onSubmit={submit}
+      className="relative rounded-3xl border border-rule bg-white p-5 text-muted shadow-lift sm:p-9"
       aria-labelledby="form-title"
     >
-      <p className="eyebrow">Enquiry form</p>
-      <h3 id="form-title" className="mt-4 text-2xl font-extrabold sm:text-[1.7rem]">
-        Send an enquiry
-      </h3>
-      <p className="mt-1 text-[0.95rem]">Fill this in and we&apos;ll open a ready-to-send WhatsApp message or email.</p>
+      <div className="text-center">
+        <p className="eyebrow">Enquiry form</p>
+        <h3 id="form-title" className="mt-4 text-2xl font-extrabold sm:text-[1.7rem]">
+          Send an enquiry
+        </h3>
+        <p className="mt-1 text-[0.95rem]">Fill this in and our team will get back to you shortly.</p>
+      </div>
+
+      {/* Honeypot for spam bots: hidden from people and screen readers. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor="f-company">Company</label>
+        <input id="f-company" name="company" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <div>
@@ -127,7 +173,7 @@ export function EnquiryForm() {
             required
             inputMode="tel"
             autoComplete="tel"
-            pattern="[+0-9 ()\-]{8,}"
+            pattern={"[\\+0-9 \\(\\)\\-]{8,20}"}
             title="Enter a valid mobile number"
             className={field}
           />
@@ -187,14 +233,26 @@ export function EnquiryForm() {
         {error}
       </p>
 
-      <div className="mt-2 grid grid-cols-2 gap-3">
-        <button type="button" onClick={() => send("whatsapp")()} className="btn w-full bg-whatsapp px-3 text-forest shadow-soft hover:brightness-95">
-          <WhatsAppGlyph className="size-5" /> WhatsApp
-        </button>
-        <button type="submit" className="btn-leaf w-full px-3">
-          <Icon name="mail" className="size-5" /> Email us
-        </button>
-      </div>
+      <button
+        type="submit"
+        disabled={status === "sending"}
+        className="btn-leaf mt-2 w-full px-3 disabled:cursor-wait disabled:opacity-70"
+      >
+        {status === "sending" ? (
+          "Sending…"
+        ) : (
+          <>
+            Enquire Now <Icon name="arrow" className="size-5" />
+          </>
+        )}
+      </button>
+      <p className="mt-3 text-center text-[0.8rem] text-muted">
+        By sending this, you agree to our{" "}
+        <a href="/privacy" className="font-semibold text-forest underline underline-offset-2 hover:text-leaf">
+          Privacy Policy
+        </a>
+        .
+      </p>
     </form>
   );
 }
