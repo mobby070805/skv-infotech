@@ -50,6 +50,14 @@ export function middleware(req: NextRequest) {
     });
   }
 
+  // Old page from a previous version of the site: send its visitors to the homepage.
+  if (/^\/e-waste-recycling-chennai\.php\/?$/i.test(pathname)) {
+    const url = req.nextUrl.clone();
+    url.pathname = "/";
+    url.search = "";
+    return NextResponse.redirect(url, 301);
+  }
+
   // Next's automatic trailing-slash redirect is switched off (next.config.ts) so spam
   // paths like /products/123/ answer 410 directly instead of redirecting first.
   // Every other URL keeps the old behaviour: /about/ → /about (308).
